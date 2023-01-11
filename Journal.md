@@ -46,16 +46,16 @@ etc.
  
 ### Task
 Material from a Journal Article (APA)
-In-text: ...(Author, Date) or ...[according to] Author (Date)
+* In-text: ...(Author, Date) or ...[according to] Author (Date)
 References (at bottom of document): 
-Premack, D. (2007). Human and animal cognition: Continuity and discontinuity. _Proceedings of the National Academy of Sciences of the United States of America_, 194, 13861-13867. doi:10.1073/pnas.0706147104
+* Premack, D. (2007). Human and animal cognition: Continuity and discontinuity. _Proceedings of the National Academy of Sciences of the United States of America_, 194, 13861-13867. doi:10.1073/pnas.0706147104
 
 Code from StackOverflow (in comments of my code)
-(1) Sills A. Are blue stragglers still in the running? [online posting] 13 Nov. 2011.
-NEEDS URL??
+* (1) Sills A. Are blue stragglers still in the running? [online posting] 13 Nov. 2011.
+* NEEDS URL??
 
 From another student's wiki
-Procter, M. (n.d.) _Effective admissions letters_. Retrieved July 11, 2012 from http://www.writing.utoronto.ca/advice/specific-types-of-writing/admission-letters.
+* Procter, M. (n.d.) _Effective admissions letters_. Retrieved July 11, 2012 from http://www.writing.utoronto.ca/advice/specific-types-of-writing/admission-letters.
 
 ## Results
 ## Conclusion
