@@ -38,5 +38,5 @@ ii. in command prompt: wsl --install
 
 On docker desktop now see all containers and can manage them.
 
-Open RStudio, type in username rstudio, password bcb420, open projects folder and make a new script.
+Open RStudio by typing localhost:8787 in browser, type in username rstudio, password bcb420, open projects folder and make a new script.
 MA!
