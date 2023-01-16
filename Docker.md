@@ -20,7 +20,7 @@ maps the directory `${PWD}` to the directory `/home/rstudio/projects` on the con
   -p 8787:8787 \
   risserlin/bcb420-base-image:winter2022`
 
-# Task
+# Setup
 ## Install Docker
 1. Download and install [docker desktop](https://www.docker.com/products/docker-desktop).
 2. Need additional updates:
