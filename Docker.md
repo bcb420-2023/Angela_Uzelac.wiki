@@ -32,8 +32,7 @@ ii. in command prompt: wsl --install
 6. Open windows Power shell
 7. navigate to directory: `C:\Users\angel\BCB420` 
 8. Run the following command: 
-`docker run -e PASSWORD=bcb420 --rm
- -v ${PWD}:/home/rstudio/projects -p 8787:8787 risserlin/bcb420-base-image:winter2022`
+`docker run -e PASSWORD=bcb420 --rm -v ${PWD}:/home/rstudio/projects -p 8787:8787 risserlin/bcb420-base-image:winter2022`
 9. Note: type it in manually instead of copy and pasting - it didn't work when copy and pasting
 
 On docker desktop now see all containers and can manage them.
