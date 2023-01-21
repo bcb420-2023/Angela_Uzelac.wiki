@@ -39,3 +39,20 @@ On docker desktop now see all containers and can manage them.
 
 Open RStudio by typing localhost:8787 in browser, type in username rstudio, password bcb420, open projects folder and make a new script.
 MA!
+
+## Homework
+1. Run the Docker image
+2. open localhost:8787
+3. make script - called first_script
+4. to install packages DESeq2 and pheatmap run:
+`if (!require("BiocManager", quietly = TRUE)){
+  install.packages("BiocManager")
+}
+
+BiocManager::install("DESeq2")
+
+if (!require("pheatmap", quietly = TRUE)){
+  install.packages("pheatmap")
+}
+`
+5. created script called compFoldChange 
