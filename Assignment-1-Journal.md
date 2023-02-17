@@ -1,25 +1,25 @@
-`Assignment 1 workflow
+Assignment 1 workflow
 - open powershell
 - run docker
 	- bonus: make easier script to run docker
 - go to localhost::8787
 - make R script called exploreGEOdatasets
 - write commands for installed GEOmetadb
-
+`
 if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
 if (!requireNamespace("GEOmetadb", quietly = TRUE))
     BiocManager::install("GEOmetadb")
-
+`
 - get the metadata
 
-if(!file.exists('GEOmetadb.sqlite')) getSQLiteFile()
+`if(!file.exists('GEOmetadb.sqlite')) getSQLiteFile()`
 
 trying URL 'http://starbuck1.s3.amazonaws.com/sradb/GEOmetadb.sqlite.gz'
-Warning in download.file(url_geo, destfile = localfile, mode = "wb") :
+`Warning in download.file(url_geo, destfile = localfile, mode = "wb") :
   cannot open URL 'http://starbuck1.s3.amazonaws.com/sradb/GEOmetadb.sqlite.gz': HTTP status was '404 Not Found'
 Error in download.file(url_geo, destfile = localfile, mode = "wb") : 
-  cannot open URL 'http://starbuck1.s3.amazonaws.com/sradb/GEOmetadb.sqlite.gz'
+  cannot open URL 'http://starbuck1.s3.amazonaws.com/sradb/GEOmetadb.sqlite.gz'`
 
 need R version 4.2.2 I have 4.2.1, i don't think this is the problem
 need GEOmetadb version 1.6, i have version 1.56
@@ -30,7 +30,7 @@ now put it in working directory and unzip
 set working directory as projects
 then accessing parent directory in a path is "./"
 
-GEOquery::gunzip("./GEOmetadb.sqlite.gz", destname = "./GEOmetadb.sqlite")
+`GEOquery::gunzip("./GEOmetadb.sqlite.gz", destname = "./GEOmetadb.sqlite")`
 
 gpl: geo platform
 
@@ -43,7 +43,7 @@ minimum number of samples
 
 try:
 SQL statement to get datasets that are RNASeq data, human, within 5 years, related to ovarian (change this), the supplementary file is counts:
-sql <- paste("SELECT DISTINCT gse.title,gse.gse, gpl.title,",
+`sql <- paste("SELECT DISTINCT gse.title,gse.gse, gpl.title,",
              " gse.submission_date,",
              " gse.supplementary_file", #<<
              "FROM",
@@ -55,13 +55,13 @@ sql <- paste("SELECT DISTINCT gse.title,gse.gse, gpl.title,",
              "  gpl.organism LIKE '%Homo sapiens%' AND",
              "  gpl.technology LIKE '%high-throughput sequencing%' ",
              "  ORDER BY gse.submission_date DESC",sep=" ")
-
+`
 get the data by passing the query:
-rs <- dbGetQuery(con,sql)
+`rs <- dbGetQuery(con,sql)
 dim(rs)
-
+`
 choose that the supplementary files are "count":
-counts_files <- rs$supplementary_file[grep(rs$supplementary_file,
+`counts_files <- rs$supplementary_file[grep(rs$supplementary_file,
                               pattern = "count|cnt",ignore.case = TRUE)]
 
 series_of_interest <- rs$gse[grep(rs$supplementary_file,
@@ -72,29 +72,28 @@ shortened_filenames <- unlist(lapply(counts_files,
               x <- x[grep(x,pattern= "count|cnt",ignore.case = TRUE)];
                 tail(unlist(strsplit(x,"/")),n=1)}))
 shortened_filenames[1:10]
-
+`
 get the number of samples for each of the series of interest:
-num_series <- dbGetQuery(con, 
+`num_series <- dbGetQuery(con, 
                          paste("select * from gsm where series_id in ('", 
                                paste(series_of_interest,collapse="','"), 
                                "')", collapse = ""))
 gse.count <- as.data.frame(table(num_series$series_id))
 series_of_interest_with_counts <- gse.count[which(gse.count$Freq>6),1]
 gse.count[which(gse.count$Freq>6),]
-
+`
 get the data (change GSE number):
-sfiles = getGEOSuppFiles('GSE153970')
+`sfiles = getGEOSuppFiles('GSE153970')
 fnames = rownames(sfiles)
 b2 = read.delim(fnames[1], header = TRUE)
 head(b2)
-
+`
 
 
 my dataset:
-GSE112523
-https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE112523
+[GSE112523](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE112523)
 associated paper: 
-https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6499808/
+(https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6499808/)
 how is the data from the dataset related to the article?
 Raw and processed data for data generated in this work have been deposited at the Gene Expression Omnibus under the SuperSeries accession 
 number GSE112525. These include subseries for human DNA methylation arrays (GSE112179), RNA-sequencing (GSE112523), bisulfite targeted 
@@ -138,13 +137,13 @@ check how we did - don't just wanna check difference in number of ids because it
 merge counts by conversion (2 columns) with normalized counts. merge first column of the ca125_id_conversion data with the row names of normalized counts, 
 and include everything in y (we're adding the hgnc column
 
-normalized_counts_annot <- merge(ca125_id_conversion,normalized_counts, by.x = 1, by.y = 0, all.y = TRUE)
+`normalized_counts_annot <- merge(ca125_id_conversion,normalized_counts, by.x = 1, by.y = 0, all.y = TRUE)`
 
 
 want to see how many rows are missing symbols
-ensembl_id_missing_gene <- normalized_counts_annot$ensembl_gene_id[which(is.na(normalized_counts_annot$hgnc_symbol))]
+`ensembl_id_missing_gene <- normalized_counts_annot$ensembl_gene_id[which(is.na(normalized_counts_annot$hgnc_symbol))]
 length(ensembl_id_missing_gene)
-
+`
 if it's small percentage missing then doesn't matter for analysis
 if it is missing alot then have to investigate
 
@@ -184,7 +183,7 @@ mean and the total count of their sample.
 the technical variation affected the control and disesase samples in the same way
 This generates MA plot, most of genes are clustered on mean line
 Then a few genes that show differential expression that are off the mean line
-`
+
 
 echo = FALSE so that the code doesn't show up, only result
 eval = FALSE so that the result doesn't show up, only the code
