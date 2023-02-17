@@ -66,71 +66,67 @@ dim(rs)
 
 ### Final code for searching for dataset
 
-`if (!requireNamespace("BiocManager", quietly = TRUE)){
-    install.packages("BiocManager")
-}
-if (!requireNamespace("GEOmetadb", quietly = TRUE)){
-    BiocManager::install("GEOmetadb")
-}
 
-# if(!file.exists('GEOmetadb.sqlite')) {
-#   GEOmetadb::getSQLiteFile()
-# }
-# this code didn't work so downloaded manually and unzipped
+`if (!requireNamespace("BiocManager", quietly = TRUE)){`
+    `install.packages("BiocManager")`
+`}`
+`if (!requireNamespace("GEOmetadb", quietly = TRUE)){`
+    `BiocManager::install("GEOmetadb")`
+`}`
 
+`GEOquery::gunzip("./GEOmetadb.sqlite.gz", destname = "./GEOmetadb.sqlite")`
+`if(!file.exists('GEOmetadb.sqlite')) getSQLiteFile()`
+`file.info('GEOmetadb.sqlite')`
 
-GEOquery::gunzip("./GEOmetadb.sqlite.gz", destname = "./GEOmetadb.sqlite")
-if(!file.exists('GEOmetadb.sqlite')) getSQLiteFile()
-file.info('GEOmetadb.sqlite')
+`library(DBI)`
+`con <- dbConnect(RSQLite::SQLite(), "GEOmetadb.sqlite")`
 
-library(DBI)
-con <- dbConnect(RSQLite::SQLite(), "GEOmetadb.sqlite")
-
-(geo_tables <- dbListTables(con))
+`(geo_tables <- dbListTables(con))`
 
 
-dbListFields(con,'gse')
+`dbListFields(con,'gse')`
 
 
-#change what dataset is related to (gse title)
-sql <- paste("SELECT DISTINCT gse.title,gse.gse, gpl.title,",
-             " gse.submission_date,",
-             " gse.supplementary_file",
-             "FROM",
-             "  gse JOIN gse_gpl ON gse_gpl.gse=gse.gse",
-             "  JOIN gpl ON gse_gpl.gpl=gpl.gpl",
-             "WHERE",
-             "  gse.submission_date > '2018-01-01' AND",
-             "  gse.title LIKE '%schizophrenia%' AND", 
-             "  gpl.organism LIKE '%Homo sapiens%' AND",
-             "  gpl.technology LIKE '%high-throughput sequencing%' ",
-             "  ORDER BY gse.submission_date DESC",sep=" ")
+`#change what dataset is related to (gse title)`
+`sql <- paste("SELECT DISTINCT gse.title,gse.gse, gpl.title,",`
+             `" gse.submission_date,",`
+             `" gse.supplementary_file",`
+             `"FROM",`
+             `"  gse JOIN gse_gpl ON gse_gpl.gse=gse.gse",`
+             `"  JOIN gpl ON gse_gpl.gpl=gpl.gpl",`
+             `"WHERE",`
+             `"  gse.submission_date > '2018-01-01' AND",`
+             `"  gse.title LIKE '%schizophrenia%' AND", `
+             `"  gpl.organism LIKE '%Homo sapiens%' AND",`
+             `"  gpl.technology LIKE '%high-throughput sequencing%' ",`
+             `"  ORDER BY gse.submission_date DESC",sep=" ")`
 
-rs <- dbGetQuery(con,sql)
-# dim(rs)
+`rs <- dbGetQuery(con,sql)`
 
 
 
-counts_files <- rs$supplementary_file[grep(rs$supplementary_file,
-                              pattern = "count|cnt",ignore.case = TRUE)]
+`counts_files <- rs$supplementary_file[grep(rs$supplementary_file,`
+                              `pattern = "count|cnt",ignore.case = TRUE)]`
 
-series_of_interest <- rs$gse[grep(rs$supplementary_file,
-                              pattern = "count|cnt",ignore.case = TRUE)]
+`series_of_interest <- rs$gse[grep(rs$supplementary_file,`
+                              `pattern = "count|cnt",ignore.case = TRUE)]`
 
-rs <- rs[rs$gse %in% series_of_interest, ]
+`rs <- rs[rs$gse %in% series_of_interest, ]`
 
-shortened_filenames <- unlist(lapply(counts_files,
-              FUN = function(x){x <- unlist(strsplit(x,";")) ;
-              x <- x[grep(x,pattern= "count|cnt",ignore.case = TRUE)];
-                tail(unlist(strsplit(x,"/")),n=1)}))`
+`shortened_filenames <- unlist(lapply(counts_files,`
+              `FUN = function(x){x <- unlist(strsplit(x,";")) ;`
+              `x <- x[grep(x,pattern= "count|cnt",ignore.case = TRUE)];`
+                `tail(unlist(strsplit(x,"/")),n=1)}))``
 
 
-get the data (change GSE number):
-`sfiles = getGEOSuppFiles('GSE153970')
-fnames = rownames(sfiles)
-b2 = read.delim(fnames[1], header = TRUE)
-head(b2)
-`
+`get the data (change GSE number):`
+``sfiles = getGEOSuppFiles('GSE153970')`
+`fnames = rownames(sfiles)`
+`b2 = read.delim(fnames[1], header = TRUE)`
+`head(b2)`
+
+
+Note: manually downloaded file and unzipped in the code instead of using the code from class because it didn't work
 
 ### General Information
 
