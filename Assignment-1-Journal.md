@@ -1,4 +1,5 @@
-Assignment 1 workflow
+### Beginning workflow
+
 - open powershell
 - run docker
 	- bonus: make easier script to run docker
@@ -30,6 +31,8 @@ now put it in working directory and unzip
 set working directory as projects
 then accessing parent directory in a path is "./"
 
+### Pick dataset
+
 `GEOquery::gunzip("./GEOmetadb.sqlite.gz", destname = "./GEOmetadb.sqlite")`
 
 gpl: geo platform
@@ -60,28 +63,68 @@ get the data by passing the query:
 `rs <- dbGetQuery(con,sql)
 dim(rs)
 `
-choose that the supplementary files are "count":
-`counts_files <- rs$supplementary_file[grep(rs$supplementary_file,
+
+### Final code for searching for dataset
+
+`if (!requireNamespace("BiocManager", quietly = TRUE)){
+    install.packages("BiocManager")
+}
+if (!requireNamespace("GEOmetadb", quietly = TRUE)){
+    BiocManager::install("GEOmetadb")
+}
+
+# if(!file.exists('GEOmetadb.sqlite')) {
+#   GEOmetadb::getSQLiteFile()
+# }
+# this code didn't work so downloaded manually and unzipped
+
+
+GEOquery::gunzip("./GEOmetadb.sqlite.gz", destname = "./GEOmetadb.sqlite")
+if(!file.exists('GEOmetadb.sqlite')) getSQLiteFile()
+file.info('GEOmetadb.sqlite')
+
+library(DBI)
+con <- dbConnect(RSQLite::SQLite(), "GEOmetadb.sqlite")
+
+(geo_tables <- dbListTables(con))
+
+
+dbListFields(con,'gse')
+
+
+#change what dataset is related to (gse title)
+sql <- paste("SELECT DISTINCT gse.title,gse.gse, gpl.title,",
+             " gse.submission_date,",
+             " gse.supplementary_file",
+             "FROM",
+             "  gse JOIN gse_gpl ON gse_gpl.gse=gse.gse",
+             "  JOIN gpl ON gse_gpl.gpl=gpl.gpl",
+             "WHERE",
+             "  gse.submission_date > '2018-01-01' AND",
+             "  gse.title LIKE '%schizophrenia%' AND", 
+             "  gpl.organism LIKE '%Homo sapiens%' AND",
+             "  gpl.technology LIKE '%high-throughput sequencing%' ",
+             "  ORDER BY gse.submission_date DESC",sep=" ")
+
+rs <- dbGetQuery(con,sql)
+# dim(rs)
+
+
+
+counts_files <- rs$supplementary_file[grep(rs$supplementary_file,
                               pattern = "count|cnt",ignore.case = TRUE)]
 
 series_of_interest <- rs$gse[grep(rs$supplementary_file,
                               pattern = "count|cnt",ignore.case = TRUE)]
 
+rs <- rs[rs$gse %in% series_of_interest, ]
+
 shortened_filenames <- unlist(lapply(counts_files,
               FUN = function(x){x <- unlist(strsplit(x,";")) ;
               x <- x[grep(x,pattern= "count|cnt",ignore.case = TRUE)];
-                tail(unlist(strsplit(x,"/")),n=1)}))
-shortened_filenames[1:10]
-`
-get the number of samples for each of the series of interest:
-`num_series <- dbGetQuery(con, 
-                         paste("select * from gsm where series_id in ('", 
-                               paste(series_of_interest,collapse="','"), 
-                               "')", collapse = ""))
-gse.count <- as.data.frame(table(num_series$series_id))
-series_of_interest_with_counts <- gse.count[which(gse.count$Freq>6),1]
-gse.count[which(gse.count$Freq>6),]
-`
+                tail(unlist(strsplit(x,"/")),n=1)}))`
+
+
 get the data (change GSE number):
 `sfiles = getGEOSuppFiles('GSE153970')
 fnames = rownames(sfiles)
@@ -89,6 +132,7 @@ b2 = read.delim(fnames[1], header = TRUE)
 head(b2)
 `
 
+### General Information
 
 my dataset:
 [GSE112523](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE112523)
@@ -118,6 +162,7 @@ map ID
 hgnc_symbol and ensembl_gene_id in biomaRt (as attributes to return)
 be careful: I might have ensembl_transcript_id instead of ensembl_gene_id, maybe even version numbers (as filter) - NO they are ENSG
 
+### Converting IDs
 
 What are we trying to convert:
 Human Ensembl Gene Ids to HGNC symbols. A few things we need:
@@ -148,7 +193,7 @@ if it's small percentage missing then doesn't matter for analysis
 if it is missing alot then have to investigate
 
 
-transcriptome profiling in supp data 4, 5, 6, and supp figs 6b, 7a
+### Associated paper
 
 this data: looked at different gene counts (due to DNA methylation) in normal vs bp vs sch??
 they normalized w TMM
@@ -159,6 +204,8 @@ of the same samples, by RNA sequencing
 schizophrenia and bipolar disorder, to those in undiagnosed individuals."
 So comparing them together against normal
 really looking at increased dopamine causing major psychosis
+
+### Normalization
 
 The total RNA production, Sk, cannot be estimated
 directly, since we do not know the expression levels and
@@ -184,6 +231,7 @@ the technical variation affected the control and disesase samples in the same wa
 This generates MA plot, most of genes are clustered on mean line
 Then a few genes that show differential expression that are off the mean line
 
+### R Markdown
 
 echo = FALSE so that the code doesn't show up, only result
 eval = FALSE so that the result doesn't show up, only the code
