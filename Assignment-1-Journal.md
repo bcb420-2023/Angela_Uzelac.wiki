@@ -184,10 +184,9 @@ mean and the total count of their sample.
 the technical variation affected the control and disesase samples in the same way
 This generates MA plot, most of genes are clustered on mean line
 Then a few genes that show differential expression that are off the mean line
-
+`
 
 echo = FALSE so that the code doesn't show up, only result
 eval = FALSE so that the result doesn't show up, only the code
 only use `r x` for inline code
 like ```{r eval = FALSE} x ```
-`
