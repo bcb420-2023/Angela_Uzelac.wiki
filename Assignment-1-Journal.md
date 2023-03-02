@@ -233,3 +233,14 @@ echo = FALSE so that the code doesn't show up, only result
 eval = FALSE so that the result doesn't show up, only the code
 only use `r x` for inline code
 like ```{r eval = FALSE} x ```
+
+
+## How to submit
+
+1. go to home of my github repository
+2. click "add file" drop down
+3. select "upload files"
+4. navigate to the location where the assignment R Notebook is found on my actual local machine
+5. choose the assignment .html file
+6. go to where that file is now in the github and copy the path to it (URL)
+7. paste that URL to the student wiki in the same row where my name is
