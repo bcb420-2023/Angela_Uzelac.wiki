@@ -6,7 +6,7 @@
 
 ## Duration
 
-Expected: 20 mins
+Expected:
 
 Actual: 
 
