@@ -1,4 +1,4 @@
-# Journal Title
+# The CommonMind Consortium
 
 ## Objective
 * find an annotation source: anything from a database, a publication or a website
