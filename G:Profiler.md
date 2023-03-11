@@ -14,16 +14,25 @@ Actual:
 
 Use this list of genes:[genelist.txt](https://github.com/bcb420-2020/Student_Wiki/blob/master/genelist.txt) as your query set and run a [g:profiler](https://biit.cs.ut.ee/gprofiler/gost) enrichment analysis with the following parameters:
 
-Data sources : Reactome, Go biologoical process, and Wiki pathways
+Data sources : Reactome, Go biological process, and Wiki pathways
 Multiple hypothesis testing - Benjamini hochberg
 
 
 ## Procedure
 
+* copied and pasted the gene list from https://github.com/bcb420-2020/Student_Wiki/blob/master/genelist.txt
+* chose the specified parameters (why did we not choose no electronic annotations?)
+* ran query
+* chose Select Ensembl ID with most GO annotations
+* for those that had no GO annotations chose the top one because it wouldn't select it automatically
+
+
 
 ## Results
 
 ### What is the top term returned in each data source?
+
+Immune System Process
 
 ### How many genes are in each of the above genesets returned? (hint, in the Detailed results tab of g:profiler results if you click on the arrows next to the stats heading you will be able to see the number of genes in a term, number of genes in your query and number of genes in your query that are also in your term)
 
