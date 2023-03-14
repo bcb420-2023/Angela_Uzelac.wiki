@@ -20,7 +20,15 @@ Day 3:
 
 
 * the gene of interest here is actually IGF2 (which is also the HGNC symbol which works nicely) - ENSG00000167244
-* we have this in the table of normalized counts, can use this to do that t-test
+* we have this in the table of normalized counts, can use this to do t-test to determine null and alt hypothesis
+* found this info at [GeneCards](https://www.genecards.org/cgi-bin/carddisp.pl?gene=IGF2)
+
+* take expression data for only igf2
+* separate samples into control, bipolar, and schizo
+* t(): pass a df or matrix, returns the transpose (flipped sideways, rows become cols and cols become rows)
+* combined bipol and scz sample data into combined disease samples then ran t-test between control and sample
+* [t-test](https://www.investopedia.com/terms/t/t-test.asp): A t-test is an inferential used to determine if there is a significant difference between the means of two groups and how they are related. T-tests are used when the data sets follow a normal distribution and have unknown variances. Mathematically, the t-test takes a sample from each of the two sets and establishes the problem statement. It assumes a null hypothesis that the two means are equal. The assumed null hypothesis is accepted or rejected accordingly. If the null hypothesis qualifies to be rejected, it indicates that data readings are strong and are probably not due to chance.
+* therefore we reject the null hypothesis
 
 
 ## Results
