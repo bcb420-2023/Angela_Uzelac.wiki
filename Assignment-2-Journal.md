@@ -9,7 +9,11 @@ Day 1: 5 hrs
 
 Day 2: 5 hrs
 
-Day 3:
+Day 3: 7 hrs
+
+Day 4: 3 hrs
+
+Day 5: 
 
 ## Procedure
 
