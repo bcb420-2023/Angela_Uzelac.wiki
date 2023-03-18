@@ -13,7 +13,7 @@ Day 3: 7 hrs
 
 Day 4: 3 hrs
 
-Day 5: 
+Day 5: 5 hrs
 
 ## Procedure
 
@@ -34,6 +34,17 @@ Day 5:
 * [t-test](https://www.investopedia.com/terms/t/t-test.asp): A t-test is an inferential used to determine if there is a significant difference between the means of two groups and how they are related. T-tests are used when the data sets follow a normal distribution and have unknown variances. Mathematically, the t-test takes a sample from each of the two sets and establishes the problem statement. It assumes a null hypothesis that the two means are equal. The assumed null hypothesis is accepted or rejected accordingly. If the null hypothesis qualifies to be rejected, it indicates that data readings are strong and are probably not due to chance.
 * therefore we reject the null hypothesis
 
+
+
+
+### Referencing
+
+* added the following citations to the bibliography2.bib file in bibtex format:
+    * G:profiler
+    * the associated paper
+    * all packages used (pheatmap, ComplexHeatmap, circlize, edgeR)
+* had to find those citations, just typed `citation("pheatmap")` in R
+* for edgeR had to do `print(citation("edgeR"), bibtex=TRUE)`
 
 ## Results
 
