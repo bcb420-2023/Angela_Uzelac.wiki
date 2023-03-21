@@ -42,7 +42,7 @@ Day 5: 5 hrs
 * added the following citations to the bibliography2.bib file in bibtex format:
     * G:profiler
     * the associated paper
-    * all packages used (pheatmap, ComplexHeatmap, circlize, edgeR)
+    * all packages used (pheatmap, ComplexHeatmap, circlize, edgeR)---- not using complex heatmap and circlize
 * had to find those citations, just typed `citation("pheatmap")` in R
 * for edgeR had to do `print(citation("edgeR"), bibtex=TRUE)`
 
