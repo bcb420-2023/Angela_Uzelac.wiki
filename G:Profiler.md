@@ -1,4 +1,3 @@
-# G:Profiler
 
 ## Objective
 * become familiar with annotation source g:profiler
