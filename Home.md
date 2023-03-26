@@ -1,5 +1,10 @@
 Welcome to the Angela_Uzelac wiki!
 
+Name: Angela Uzelac
+
+Program: 4th-year Bioinformatics Specialist
+
+email: angela.uzelac@mail.utoronto.ca
 
 ***
 ## Assignments
