@@ -5,7 +5,7 @@
 
 ## Duration
 
-Day 1:
+Day 1: 2 hrs
 
 Day 2:
 
@@ -17,6 +17,49 @@ Day 5:
 
 ## Procedure
 
+### Preparation
+
+* re-ran my Assignment 2 code and wrote the qlf_output_hits_withgn table and normalized_count_data table to a file as tsv
+
+
+### Non-thresholded gene set enrichment analysis 
+
+**Retrieving Gene sets**
+
+* referred to my GSEA journal for procedure on how to perform pre-ranked analysis
+* ran the following code to get the gmt file
+* this gets genesets from [baderlab geneset](http://download.baderlab.org/EM_Genesets/) collection from current release containing GO biological process, all pathways, no IEA
+
+```
+# setwd("C:/Users/angel/BCB420")
+
+install.packages("RCurl")
+library("RCurl")
+
+gmt_url = "http://download.baderlab.org/EM_Genesets/current_release/Human/symbol/"
+# list all the files on the server
+filenames = getURL(gmt_url)
+tc = textConnection(filenames)
+contents = readLines(tc)
+close(tc)
+# get the gmt that has all the pathways and does not include terms inferred
+# from electronic annotations(IEA) start with gmt file that has pathways only
+rx = gregexpr("(?<=<a href=\")(.*.GOBP_AllPathways_no_GO_iea.*.)(.gmt)(?=\">)", contents, perl = TRUE)
+gmt_file = unlist(regmatches(contents, rx))
+dest_gmt_file <- file.path(getwd(), gmt_file)
+download.file(paste(gmt_url, gmt_file, sep = ""), destfile = dest_gmt_file)
+```
+
+* this is saved in my home machine in the path C:\Users\angel\BCB420\Human_GOBP_AllPathways_no_GO_iea_April_02_2023_symbol.gmt, and equivalently in the projects folder on the docker container
+
+
+**Creating ranked gene list file**
+
+* read file qlf_output_hits_withgn.tsv into variable
+* calculated rank for each gene then ordered the genes by rank
+* wrote ranked gene list to a file ranked_genelist.rnk
+     * note: can be tab-delimited but the file type must be rank so end in .rnk
+* 
 
 ## Results
 
