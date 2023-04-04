@@ -15,6 +15,11 @@ Day 4:
 
 Day 5:
 
+## TO DO
+
+* rewatch GSEA lecture to understand how it works and what the purpose is
+* to include in report: GSEA version, cite GSEA, cite geneset from bader lab, screenshot of summary of results for GSEA and name some of top upreg and downreg
+
 ## Procedure
 
 ### Preparation
