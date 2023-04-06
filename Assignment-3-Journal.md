@@ -82,7 +82,22 @@ download.file(paste(gmt_url, gmt_file, sep = ""), destfile = dest_gmt_file)
 * instructions found at [Cytoscape Tutorial GitHub](https://github.com/cytoscape/cytoscape-tutorials/wiki#automation) under Automation > [Cytoscape Automation in R using RCy3](https://cytoscape.org/cytoscape-tutorials/presentations/bioc2018_Rcy3_intro.html#/)
 * updated cytoscape software on desktop
 * instructions for visualizing GSEA results in cytoscape found at same site under Cytoscape Apps > EnrichmentMap Pipeline
-    * Visualize enrichment results with EnrichmentMap use GSEA results (slide to the right)
+    * Visualize enrichment results with EnrichmentMap using GSEA results (slide to the right)
+
+**Visualize in cytoscape**
+
+* followed instructions in the enrichment map pipeline resource
+* apps > app manager > install enrichment map pipeline. then click apps > enrichment map
+* loaded the entire folder with GSEA results
+* this automatically input the required files into required fields
+* report for na_pos into Enrichments Pos field, same for na_neg
+* GMT file is the ORIGINAL gmt file, not the filtered
+* analysis type: GSEA
+* input ranks file: ranked_gene_list_na_pos_versus_na_neg...
+* q value cutoff 0.01, check field filter genes by expressions, then click build
+* only about 27 nodes, is this enough? heatmap not really showing up, don't have columns of the samples, what is wrong?
+
+
 
 ## Results
 
