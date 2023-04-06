@@ -64,7 +64,25 @@ download.file(paste(gmt_url, gmt_file, sep = ""), destfile = dest_gmt_file)
 * calculated rank for each gene then ordered the genes by rank
 * wrote ranked gene list to a file ranked_genelist.rnk
      * note: can be tab-delimited but the file type must be rank so end in .rnk
-* 
+* htmltools::includeHTML() for displaying the summary of results from GSEA
+
+**Run GSEA**
+
+* input the gmt file and the rank file into GSEA
+* set all parameters then ran GSEA
+* opened the results file in HTML
+* compared results between upregulated in na_pos and upregulated in na_neg
+    * double check: what is na_pos and what is na_neg??
+* embedded summary of results into report
+* went into detailed results for both phenotypes and compared that to results from G:profiler - pretty different results
+
+
+**Automated Cytoscape**
+
+* instructions found at [Cytoscape Tutorial GitHub](https://github.com/cytoscape/cytoscape-tutorials/wiki#automation) under Automation > [Cytoscape Automation in R using RCy3](https://cytoscape.org/cytoscape-tutorials/presentations/bioc2018_Rcy3_intro.html#/)
+* updated cytoscape software on desktop
+* instructions for visualizing GSEA results in cytoscape found at same site under Cytoscape Apps > EnrichmentMap Pipeline
+    * Visualize enrichment results with EnrichmentMap use GSEA results (slide to the right)
 
 ## Results
 
