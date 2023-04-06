@@ -7,7 +7,7 @@
 
 Day 1: 2 hrs
 
-Day 2:
+Day 2: 5 hrs
 
 Day 3:
 
