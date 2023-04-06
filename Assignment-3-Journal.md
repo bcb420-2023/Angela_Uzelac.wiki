@@ -95,11 +95,22 @@ download.file(paste(gmt_url, gmt_file, sep = ""), destfile = dest_gmt_file)
 * analysis type: GSEA
 * input ranks file: ranked_gene_list_na_pos_versus_na_neg...
 * q value cutoff 0.01, check field filter genes by expressions, then click build
-* only about 27 nodes, is this enough? heatmap not really showing up, don't have columns of the samples, what is wrong?
+
 
 
 
 ## Results
+
+**GSEA**
+
+* Some of the top terms for genes that are upregulated in Schizophrenia were "TYROBP CAUSAL NETWORK IN MICROGLIA", "RHO GTPASES ACTIVATE WASPS AND WAVES", and "REGULATION OF PHAGOCYTOSIS". 
+* The top terms for genes that are downregulated in disease were "COLLAGEN CHAIN TRIMERIZATION", "ASSEMBLY OF COLLAGEN FIBRILS AND OTHER MULTIMERIC STRUCTURES", and "SYNAPTIC_VESICLE_TRAFFICKING"
+* not really similar to g:profiler results, but also not a straightforward comparison
+
+**Visualizing GSEA results**
+
+* only about 27 nodes, is this enough? heatmap not really showing up, don't have columns of the samples, what is wrong?
+* only 1 red (upregulated), rest are blue
 
 
 ## Conclusion and Outlook
