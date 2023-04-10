@@ -9,9 +9,9 @@ Day 1: 2 hrs
 
 Day 2: 5 hrs
 
-Day 3:
+Day 3: 4 hrs
 
-Day 4:
+Day 4: 4 hrs
 
 Day 5:
 
@@ -96,6 +96,16 @@ download.file(paste(gmt_url, gmt_file, sep = ""), destfile = dest_gmt_file)
 * input ranks file: ranked_gene_list_na_pos_versus_na_neg...
 * q value cutoff 0.01, check field filter genes by expressions, then click build
 
+**Auto Annotate**
+
+* Apps > Auto Annotate > New Annotation Set > Create Annotations
+* to change the names of the themes: Apps > Word Cloud > Show Word Cloud
+* increase the normalization factor to get rid of words like pathway or regulation
+* manually exclude words
+* decrease max number of words. Recommendation on [Bader Lab WordCloud Tutorial](http://baderlab.org/Software/WordCloudPlugin/BasicTutorial) is 5, I put 10 for now
+
+**Publication Ready Figure**
+* following protocol in [EnrichmentMap Pipeline](https://cytoscape.org/cytoscape-tutorials/protocols/enrichmentmap-pipeline/#/13/38) at the end of the Navigating and interpreting the enrichment map slide
 
 
 
@@ -111,6 +121,9 @@ download.file(paste(gmt_url, gmt_file, sep = ""), destfile = dest_gmt_file)
 
 * only about 27 nodes, is this enough? heatmap not really showing up, don't have columns of the samples, what is wrong?
 * only 1 red (upregulated), rest are blue
+* changing the annotations on wordcloud is not working
+* followed protocol and my map does not look like the one in the slides
+
 
 
 ## Conclusion and Outlook
