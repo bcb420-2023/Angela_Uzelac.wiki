@@ -29,14 +29,23 @@ email: angela.uzelac@mail.utoronto.ca
 ## Journal
 
 [Journal Template](https://github.com/bcb420-2023/Angela_Uzelac/wiki/Journal-Template)
+
 [Plagiarism](https://github.com/bcb420-2023/Angela_Uzelac/wiki/Journal:-Plagiarism)
+
 [Prep Material](https://github.com/bcb420-2023/Angela_Uzelac/wiki/Journal:-Prep-Material)
+
 [Docker](https://github.com/bcb420-2023/Angela_Uzelac/wiki/Docker)
+
 [Annotation Source: CommonMind Consortium](https://github.com/bcb420-2023/Angela_Uzelac/wiki/Annotation-Source:-CommonMind)
+
 [G:Profiler](https://github.com/bcb420-2023/Angela_Uzelac/wiki/G:Profiler)
+
 [GSEA](https://github.com/bcb420-2023/Angela_Uzelac/wiki/GSEA)
+
 [Assignment 1](https://github.com/bcb420-2023/Angela_Uzelac/wiki/Assignment-1-Journal)
+
 [Assignment 2](https://github.com/bcb420-2023/Angela_Uzelac/wiki/Assignment-2-Journal)
+
 [Assignment 3](https://github.com/bcb420-2023/Angela_Uzelac/wiki/Assignment-3-Journal)
 
 ***
