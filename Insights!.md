@@ -1,4 +1,4 @@
-Objective:
+## Objective:
 
 Note down big ideas throughout the course.
 
