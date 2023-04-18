@@ -13,12 +13,8 @@ Day 3: 4 hrs
 
 Day 4: 4 hrs
 
-Day 5:
+Day 5: 10 hrs
 
-## TO DO
-
-* rewatch GSEA lecture to understand how it works and what the purpose is
-* to include in report: GSEA version, cite GSEA, cite geneset from bader lab, screenshot of summary of results for GSEA and name some of top upreg and downreg
 
 ## Procedure
 
@@ -125,18 +121,26 @@ download.file(paste(gmt_url, gmt_file, sep = ""), destfile = dest_gmt_file)
 * only 1 red (upregulated), rest are blue
 * changing the annotations on wordcloud is not working
 * followed protocol and my map does not look like the one in the slides
+* heatmap not showing up
+   * remember to remove quotes in the txt file because sometimes doesn't recognize things
 
 * April 17: fixed all problems above.
 * Number of nodes in the enrichment map: 67
 * Number of edges in the enrichment map: 89
 * approx half blue half red. not too interconnected and not too many nodes
 
+**Pathway Analysis**
 
+* apps > install WikiPathways
+* import > import from database > choose wiki pathways > type TYROBP causal network in microglia > choose homo sapiens > import as pathway
+* import > import table from file > qlf output hits file that has log fc and p value
+   * remember to remove quotes in the txt file because sometimes doesn't recognize things
 
 
 ## Conclusion and Outlook
-* 
-*
+* results are relatively the same as in Assignment 2
+* results are the same as in original paper: also talked about synaptic vesicle trafficking and dopamine synthesis regulation
+* dysregulation of these two has been shown to lead to psychotic symptoms
 
 ## References
 
