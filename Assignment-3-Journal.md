@@ -76,14 +76,6 @@ download.file(paste(gmt_url, gmt_file, sep = ""), destfile = dest_gmt_file)
 * embedded summary of results into report
 * went into detailed results for both phenotypes and compared that to results from G:profiler - pretty different results
 
-
-**Automated Cytoscape**
-
-* instructions found at [Cytoscape Tutorial GitHub](https://github.com/cytoscape/cytoscape-tutorials/wiki#automation) under Automation > [Cytoscape Automation in R using RCy3](https://cytoscape.org/cytoscape-tutorials/presentations/bioc2018_Rcy3_intro.html#/)
-* updated cytoscape software on desktop
-* instructions for visualizing GSEA results in cytoscape found at same site under Cytoscape Apps > EnrichmentMap Pipeline
-    * Visualize enrichment results with EnrichmentMap using GSEA results (slide to the right)
-
 **Visualize in cytoscape**
 
 * followed instructions in the enrichment map pipeline resource
@@ -94,7 +86,10 @@ download.file(paste(gmt_url, gmt_file, sep = ""), destfile = dest_gmt_file)
 * GMT file is the ORIGINAL gmt file, not the filtered
 * analysis type: GSEA
 * input ranks file: ranked_gene_list_na_pos_versus_na_neg...
-* q value cutoff 0.01, check field filter genes by expressions, then click build
+* q value cutoff 0.05, check field filter genes by expressions, then click build
+   * this is the standard threshold
+
+* to check number of nodes and edges: see node table and edge table in cytoscape at the bottom, then click export, export to csv, then open the csv in excel and check the number of rows ( but -1 because first row is heading)
 
 **Auto Annotate**
 
@@ -102,11 +97,18 @@ download.file(paste(gmt_url, gmt_file, sep = ""), destfile = dest_gmt_file)
 * to change the names of the themes: Apps > Word Cloud > Show Word Cloud
 * increase the normalization factor to get rid of words like pathway or regulation
 * manually exclude words
-* decrease max number of words. Recommendation on [Bader Lab WordCloud Tutorial](http://baderlab.org/Software/WordCloudPlugin/BasicTutorial) is 5, I put 10 for now
+* manually change the theme names
 
 **Publication Ready Figure**
-* following protocol in [EnrichmentMap Pipeline](https://cytoscape.org/cytoscape-tutorials/protocols/enrichmentmap-pipeline/#/13/38) at the end of the Navigating and interpreting the enrichment map slide
+* could follow protocol in [EnrichmentMap Pipeline](https://cytoscape.org/cytoscape-tutorials/protocols/enrichmentmap-pipeline/#/13/38) at the end of the Navigating and interpreting the enrichment map slide
+* in AutoAnnotate tab just clicked "Publication Ready"
+* downloaded svg of legend example then edited in powerpoint then added it manually to the publication-ready figure
 
+**Collapse into themes**
+* Edit > Preferences > Group preferences and select “Enable attribute aggregation"
+* in menu of auto annotate: collapse all
+* view > show tool panel > in scale slider slide left to make nodes clustered together
+* manually moved them around to put similar themes together
 
 
 ## Results
@@ -123,6 +125,12 @@ download.file(paste(gmt_url, gmt_file, sep = ""), destfile = dest_gmt_file)
 * only 1 red (upregulated), rest are blue
 * changing the annotations on wordcloud is not working
 * followed protocol and my map does not look like the one in the slides
+
+* April 17: fixed all problems above.
+* Number of nodes in the enrichment map: 67
+* Number of edges in the enrichment map: 89
+* approx half blue half red. not too interconnected and not too many nodes
+
 
 
 
