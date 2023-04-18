@@ -23,6 +23,10 @@ email: angela.uzelac@mail.utoronto.ca
 
 ### Assignment 3
 
+[Assignment 3 HTML](https://github.com/bcb420-2023/Angela_Uzelac/blob/main/A3_Angela_Uzelac.html)
+
+[Assignment 3 Rmd](https://github.com/bcb420-2023/Angela_Uzelac/blob/main/A3_Angela_Uzelac.Rmd)
+
 
 ***
 
